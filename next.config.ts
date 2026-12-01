@@ -1,4 +1,3 @@
-import { withConsentManifest } from 'c15t/next/build';
 import type { NextConfig } from 'next';
 
 const nextConfig = {
@@ -37,4 +36,4 @@ const nextConfig = {
 	},
 } satisfies NextConfig;
 
-export default withConsentManifest(nextConfig);
+export default nextConfig;

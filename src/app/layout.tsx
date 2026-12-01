@@ -1,12 +1,5 @@
 import React from 'react';
 import type { Metadata, Viewport } from 'next';
-import {
-	ConsentBanner,
-	ConsentDialog,
-	ConsentDialogLink,
-	ConsentRoot,
-} from 'c15t/next';
-import { resolveConsent } from 'c15t/next/server';
 import { DM_Sans, Fraunces } from 'next/font/google';
 import '../styles/tailwind.css';
 
@@ -58,11 +51,7 @@ export default function RootLayout({
 	return (
 		<html lang="en" className={`${dmSans.variable} ${fraunces.variable}`}>
 			<body className={dmSans.className}>
-				<ConsentRoot state={resolveConsent()}>
-					{children}
-					<ConsentBanner />
-					<ConsentDialog />
-				</ConsentRoot>
+				{children}
 			</body>
 		</html>
 	);
