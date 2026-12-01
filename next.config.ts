@@ -8,10 +8,6 @@ const nextConfig = {
 		ignoreBuildErrors: true,
 	},
 
-	eslint: {
-		ignoreDuringBuilds: true,
-	},
-
 	images: {
 		remotePatterns: [
 			{
@@ -25,10 +21,6 @@ const nextConfig = {
 			{
 				protocol: 'https',
 				hostname: 'images.pixabay.com',
-			},
-			{
-				protocol: 'https',
-				hostname: 'img.rocket.new',
 			},
 		],
 		minimumCacheTTL: 60,
