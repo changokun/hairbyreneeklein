@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 4028",
+		"deploy": "git pull && npm run build && pm2 restart hairbyreneeklein",
     "build": "next build",
     "start": "next dev -p 4028",
     "format": "prettier --write \"src/**/*.{ts,tsx,css,md,json}\"",
