@@ -52,6 +52,9 @@ export default function RootLayout({
 		<html lang="en" className={`${dmSans.variable} ${fraunces.variable}`}>
 			<body className={dmSans.className}>
 				{children}
+				{process.env.NODE_ENV === 'production' && (
+					<script defer src="https://umami.sarumino.com/script.js" data-website-id="48b40686-29e9-4cb4-b70f-4750b95dbd72"></script>
+				)}
 			</body>
 		</html>
 	);
