@@ -91,12 +91,6 @@
   .reveal-in {
     animation: revealUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
-  .float-slow {
-    animation: floatSlow 9s ease-in-out infinite;
-  }
-  .float-slower {
-    animation: floatSlow 13s ease-in-out infinite reverse;
-  }
   .cta-pulse::after {
     content: '';
     position: absolute;
@@ -119,11 +113,6 @@
   }
 }
 
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-16px) rotate(2deg); }
-}
-
 @keyframes ctaRing {
   0% { opacity: 0.7; transform: scale(1); }
   100% { opacity: 0; transform: scale(1.18); }
@@ -131,7 +120,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal-in, .float-slow, .float-slower, .cta-pulse::after {
+  .reveal-in, .cta-pulse::after {
     animation: none !important;
   }
   .reveal-ready {
