@@ -100,6 +100,7 @@ export default function HomePage() {
 						return acc;
 					}, [] as any[]);
 				})(),
+				"paymentAccepted": siteContent.payments.accepted.map(method => method.name).join(', '),
 				"employee": { "@id": "https://hairbyreneeklein.com/#about" }
 			}
 		]

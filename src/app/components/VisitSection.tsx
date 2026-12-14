@@ -155,6 +155,35 @@ export default function VisitSection() {
                 ))}
               </ul>
             </div>
+
+            <div data-reveal data-reveal-delay="300" className="rounded-[2rem] border border-border bg-card p-8">
+              <div className="flex items-center gap-3">
+                <Icon name="WalletIcon" size={24} />
+                <h3 className="font-display text-2xl text-card-foreground">Payments</h3>
+              </div>
+              <ul className="mt-5 flex flex-wrap gap-3" aria-label="Accepted payment methods">
+                {siteContent.payments.accepted.map((method) => (
+                  <li
+                    key={method.id}
+                    className="flex min-h-[56px] items-center gap-3 rounded-2xl bg-secondary px-5 py-2 text-[16px] font-semibold text-secondary-foreground"
+                  >
+                    {method.logo ? (
+                      <img src={method.logo} alt={method.name} width={64} height={32} className="h-8 w-auto" />
+                    ) : (
+                      <>
+                        <Icon name={method.icon ?? ''} size={28} className="text-success" />
+                        <span>{method.name}</span>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              {siteContent.payments.note && (
+                <p className="mt-4 text-[16px] leading-relaxed text-muted-foreground">
+                  {siteContent.payments.note}
+                </p>
+              )}
+            </div>
           </div>
         </div>
 
