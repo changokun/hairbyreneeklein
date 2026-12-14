@@ -12,8 +12,7 @@
     "Instagram": "https://instagram.com/hairbyreneeklein",
     "Facebook": "",
     "TikTok": "",
-		"WhatsApp": "+1 719 243 7551",
-		"WhatsAppLinkQueryVarsXXX": "text=beepboop"
+		"WhatsApp": "+1 719 243 7551"
   },
   "hero": {
 		"headline": "Beautiful Hair Starts Here",
@@ -29,8 +28,15 @@
 		"postalCode": "4100-109",
 		"phone": "+1 719 243 7551",
 		"comment": "client does not want her email on site",
-		"emailLinkQueryVarsXXX": "subject=Hallo&body=beepbooop",
 		"sms": "+1 719 243 7551"
+	},
+	"payments": {
+		"comment": "To accept a new method, add it to 'accepted' (use 'icon' for a Heroicon name or 'logo' for an image in /public). 'note' is optional.",
+		"accepted": [
+			{ "id": "cash", "name": "Cash", "icon": "BanknotesIcon" },
+			{ "id": "mbway", "name": "MB WAY", "logo": "/assets/mbway-logo.svg" }
+		],
+		"note": ""
 	},
   "testimonials": [
     {

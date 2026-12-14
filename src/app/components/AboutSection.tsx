@@ -2,7 +2,7 @@ import React from 'react';
 import AppImage from '@/components/ui/AppImage';
 import siteContent from '@/data/siteContent.json';
 
-const yearsBehindChair = Math.floor((new Date() - new Date(2005, 8, 1)) / (1000 * 60 * 60 * 24 * 365))
+const yearsBehindChair = Math.floor((Date.now() - new Date(2005, 8, 1).getTime()) / (1000 * 60 * 60 * 24 * 365))
 
 const stats = [
 { value: yearsBehindChair, label: 'years behind the chair' },

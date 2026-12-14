@@ -192,12 +192,15 @@ const reviews = [
 
 ];
 
+// A review plus the layout classes the shuffle assigns to it
+type Review = (typeof reviews)[number] & { gridClasses?: string };
+
 let pageBreakOn = 0
 // special shuffle that keeps pairs of similar-length quotes together
-const shuffleArray = <T,>(array: T[]): T[] => {
+const shuffleArray = (array: Review[]): Review[] => {
 	// first sort the array on quote.length
 	let pile = [...array]
-	let first = false;
+	let first: Review | false = false;
 	while(! first) {
 		let i = Math.floor(Math.random() * pile.length)
 		// console.log(i, pile[i].quote?.length)
@@ -210,7 +213,7 @@ const shuffleArray = <T,>(array: T[]): T[] => {
 
 	pile.sort((a, b) => a.quote.length - b.quote.length);
 	
-	let ret = []
+	let ret: Review[] = []
 
 	while(pile.length > 1) {
 		let even = 2 * Math.floor(Math.random() * (pile.length / 2));
@@ -245,7 +248,6 @@ const shuffleArray = <T,>(array: T[]): T[] => {
 				break
 			}
 		}
-		console.log(r, 'myfill', myFill, 'my length:', ret[r].quote.length, ret[r].name)
 		
 		if(ret[r].quote.length > 600) {
 			// i can always go vertical... but for now let's only do that if we can't go horizontal
@@ -254,23 +256,19 @@ const shuffleArray = <T,>(array: T[]): T[] => {
 				ret[r].gridClasses += ' lg:col-span-3'
 				fills[0][myFill+1] = 1
 				fills[0][myFill+2] = 1
-				console.log('No. ' + r + ' is going 3 across')
 			} else {
 				ret[r].gridClasses += ' lg:row-span-3'
 				fills[1][myFill] = 1
 				fills[2][myFill] = 1
-				console.log('No. ' + r + ' is going 3 DOWN')
 			}
 			
 		} else if(ret[r].quote.length > 265) {
 			if(myFill <= 2 && fills[0][myFill+1] == 0) {
 				ret[r].gridClasses += ' lg:col-span-2'
 				fills[0][myFill+1] = 1
-				console.log('No. ' + r + ' is going 2 across')
 			} else {
 				ret[r].gridClasses += ' lg:row-span-2'
 				fills[1][myFill] = 1
-				console.log('No. ' + r + ' is going 2 DOWN')
 			}
 			
 		} else {
@@ -278,15 +276,13 @@ const shuffleArray = <T,>(array: T[]): T[] => {
 		}
 		
 		// if we filled the first row, move it up like upside down tetris
-		console.log('fills is now', JSON.stringify(fills))
-		if(fills[0].every(x => x === 1)) {
+		// (the ': boolean' stops TypeScript treating fills[0] as all-1s after shift() below)
+		if(fills[0].every((x): boolean => x === 1)) {
 			fills.shift()
 			fills.push([0,0,0,0])
-			console.log('NEW ROW', JSON.stringify(fills))
 			// if the first row is all empty, this is a good break candidate.
 			if(r > 3 && ! pageBreakOn && fills[0].every(x => x === 0)) {
 				pageBreakOn = r + 1
-				console.log('should pageBreakOn', pageBreakOn)
 			}
 
 		}
@@ -345,7 +341,7 @@ const formatRelativeDate = (dateString: string): string | null => {
 
 
 export default function ReviewsSection() {
-  const [shuffledReviews, setShuffledReviews] = useState<typeof reviews>([]);
+  const [shuffledReviews, setShuffledReviews] = useState<Review[]>([]);
 	const [showAllReviews, setShowAllReviews] = useState(false);
   useEffect(() => {
 		let rs = shuffleArray(reviews)

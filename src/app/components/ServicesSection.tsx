@@ -15,6 +15,13 @@ export const COLOR_SETS = ['alpha', 'bravo', 'charlie', 'bravo', 'delta', 'bravo
 
 type ColorSet = typeof COLOR_SETS[number];
 
+// Optional per-service text-size overrides that services.json may set
+type Service = (typeof services)[number] & {
+  nameSize?: string;
+  priceTextSize?: string;
+  descriptionSize?: string;
+};
+
 // Class definitions for each color set
 const colorSetClasses: Record<ColorSet, {
   bg: string;
@@ -154,11 +161,16 @@ export default function ServicesSection() {
           </div>
           <p data-reveal data-reveal-delay="200" className="max-w-sm text-lg text-muted-foreground">
             Final pricing is confirmed at your appointment, based on length and density.
+            {' '}Accepted payment:{' '}
+            {new Intl.ListFormat('en', { type: 'disjunction' }).format(
+              siteContent.payments.accepted.map((method) => method.name)
+            )}
+            .
           </p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-          {services.map((service, index) => {
+          {(services as Service[]).map((service, index) => {
             const colorSet = COLOR_SETS[index % COLOR_SETS.length];
             const classes = colorSetClasses[colorSet];
             const gridClasses = getGridClassesForIndex(index, services);
