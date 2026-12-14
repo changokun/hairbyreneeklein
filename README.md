@@ -68,10 +68,9 @@ This project uses Tailwind CSS for styling with the following features:
 ## 📱 Deployment
 commit changes and push.
 ssh to server with nodejs@hairbyreneeklein
-cd in hairbyreneeklein.com
-git pull
-npm run build
-pm2 restart hairbyreneeklein
+cd /var/www/hairbyreneeklein
+npm run deploy   (runs: git pull && npm run build && pm2 restart hairbyreneeklein)
+if dependencies changed, run npm ci first
 
 
 ## 📚 Learn More
