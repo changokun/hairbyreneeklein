@@ -12,8 +12,7 @@
     "Instagram": "https://instagram.com/hairbyreneeklein",
     "Facebook": "",
     "TikTok": "",
-		"WhatsApp": "+1 719 243 7551",
-		"WhatsAppLinkQueryVarsXXX": "text=beepboop"
+		"WhatsApp": "+1 719 243 7551"
   },
   "hero": {
 		"headline": "Beautiful Hair Starts Here",
@@ -29,7 +28,6 @@
 		"postalCode": "4100-109",
 		"phone": "+1 719 243 7551",
 		"comment": "client does not want her email on site",
-		"emailLinkQueryVarsXXX": "subject=Hallo&body=beepbooop",
 		"sms": "+1 719 243 7551"
 	},
 	"payments": {
