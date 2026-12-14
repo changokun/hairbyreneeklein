@@ -221,8 +221,8 @@ export default function VisitSection() {
           data-reveal
           className="relative mt-16 overflow-hidden rounded-[2.5rem] bg-primary px-6 py-16 text-center text-primary-foreground sm:px-12 sm:py-20"
         >
-          <div className="blob-primary float-slow pointer-events-none absolute -left-10 top-0 h-72 w-72 rounded-full opacity-50" aria-hidden="true" />
-          <div className="blob-secondary float-slower pointer-events-none absolute -bottom-20 -right-10 h-80 w-80 rounded-full opacity-30" aria-hidden="true" />
+          <div className="blob-primary pointer-events-none absolute -left-10 top-0 h-72 w-72 rounded-full opacity-50" aria-hidden="true" />
+          <div className="blob-secondary pointer-events-none absolute -bottom-20 -right-10 h-80 w-80 rounded-full opacity-30" aria-hidden="true" />
           <div className="relative mx-auto max-w-3xl">
             <h2 className="font-display text-display-lg font-medium">
               Ready for hair you&nbsp;love?
