@@ -64,7 +64,7 @@ export default function HomePage() {
 						"priceCurrency": service.priceCurrency
 					}
 				})),
-				"worksFor": { "@id": "https://hairbyreneeklein.com/#apo-studio" },
+				"worksFor": { "@id": "https://hairbyreneeklein.com/#visit" },
 				"potentialAction": {
 					"@type": "ReserveAction",
 					"target": { "@type": "EntryPoint", "urlTemplate": "https://reneeklein.setmore.com/?utm_source=website&utm_medium=web&utm_campaign=schema" },
@@ -78,8 +78,33 @@ export default function HomePage() {
 			{
 				"@type": "HairSalon",
 				"@id": "https://hairbyreneeklein.com/#visit",
-				"name": "APO Studio",
+				// Must match the Google Business Profile name exactly
+				"name": siteContent.site.name,
 				"url": "https://hairbyreneeklein.com",
+				"image": "https://hairbyreneeklein.com/assets/images/socialShare-1200x630.jpg",
+				"telephone": formatPhoneForJsonLd(siteContent.contact.phone),
+				"priceRange": siteContent.contact.priceRange,
+				"geo": {
+					"@type": "GeoCoordinates",
+					"latitude": siteContent.contact.latitude,
+					"longitude": siteContent.contact.longitude
+				},
+				"sameAs": [
+					siteContent.contact.googleBusinessProfileURL,
+					"https://www.instagram.com/hairbyreneeklein"
+				],
+				// Renee works inside APO Studio; its name is what's on the door
+				"containedInPlace": {
+					"@type": "Place",
+					"name": siteContent.contact.venue,
+					"address": {
+						"@type": "PostalAddress",
+						"streetAddress": siteContent.contact.addressLine1,
+						"addressLocality": siteContent.contact.city,
+						"postalCode": siteContent.contact.postalCode,
+						"addressCountry": "PT"
+					}
+				},
 				"address": {
 					"@type": "PostalAddress",
 					"streetAddress": "Rua de Belos Ares 54",
