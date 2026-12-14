@@ -2,7 +2,7 @@ import React from 'react';
 import Icon from '@/components/ui/AppIcon';
 import siteContent from '@/data/siteContent.json';
 import hours from '@/data/hours.json';
-import { FaWhatsapp, FaInstagram, FaTiktok, FaFacebook, FaEnvelope } from 'react-icons/fa6';
+import { FaWhatsapp, FaInstagram, FaTiktok, FaFacebook } from 'react-icons/fa6';
 
 const policies = [
   'Cancel or reschedule at least 24 hours ahead at no charge.',
@@ -11,19 +11,20 @@ const policies = [
 ];
 
 
-// clean up some siteContent
-siteContent.social.Instagram = siteContent.social.Instagram.split('/').pop()
-siteContent.social.WhatsApp = siteContent.social.WhatsApp.replace(/\D/g, '')
+// How each social value is shown and linked: Instagram as a handle, WhatsApp as digits only.
+// Done here rather than by editing siteContent, which other components share.
+const socialHandle = (label: string, value: string): string => {
+  if (label === 'Instagram') return value.split('/').pop() ?? value;
+  if (label === 'WhatsApp') return value.replace(/\D/g, '');
+  return value;
+};
 // keep trailing slashes on urls in here
 const socials: Record<string, { icon: React.JSX.Element; href: string }> = {
   "Instagram": { "icon": <FaInstagram size={33} />, "href": 'https://instagram.com/' },
   "WhatsApp": { "icon": <FaWhatsapp size={33} />, "href": 'https://wa.me/' },
   "TikTok": { "icon": <FaTiktok size={33} />, "href": 'https://tiktok.com/' },
   "Facebook": { "icon": <FaFacebook size={33} />, "href": 'https://facebook.com/' },
-  "email": { "icon": <FaEnvelope size={33} />, "href": 'mailto:' },
 };
-// emailLinkQueryVars
-// WhatsAppLinkQueryVars
 const nowBookingMonth = (() => {
   const d = new Date();
   d.setMonth(d.getMonth() + 1);
@@ -190,17 +191,16 @@ export default function VisitSection() {
         {/* Socials */}
         <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
           {Object.entries(siteContent.social).map(([label, social], i) => {
-						if( ! social.length || ! socials[label as keyof typeof socials]?.href || label.indexOf('QueryVars') > -1) return null;
+						if( ! social.length || ! socials[label]?.href) return null;
 
-						const query = label === 'email' && siteContent.social.emailLinkQueryVars ? `?${siteContent.social.emailLinkQueryVars}` :
-               label === 'WhatsApp' && siteContent.social.WhatsAppLinkQueryVars ? `?${siteContent.social.WhatsAppLinkQueryVars}` : '';
+						const handle = socialHandle(label, social);
 
 						return (
 							<a
 								key={label}
 								data-reveal
 								data-reveal-delay={String(i * 100)}
-								href={`${socials[label].href}${social}${query}`}
+								href={`${socials[label].href}${handle}`}
 								className="group flex min-h-[88px] items-center justify-between gap-4 rounded-[2rem] border border-border bg-card px-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-xl"
 								target="_blank"
 								>
@@ -210,7 +210,7 @@ export default function VisitSection() {
 									</div>
 									<div>
 										<p className="text-[16px] font-semibold text-card-foreground">{label}</p>
-										<p className="text-[15px] text-muted-foreground">{social}</p>
+										<p className="text-[15px] text-muted-foreground">{handle}</p>
 									</div>
 								</div>
 								<Icon name="ArrowUpRightIcon" size={22} className="text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
