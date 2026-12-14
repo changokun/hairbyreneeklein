@@ -10,6 +10,11 @@ import RevealObserver from './components/RevealObserver';
 import siteContent from '@/data/siteContent.json';
 import services from '@/data/services.json';
 import hours from '@/data/hours.json';
+import { getYearsBehindChair } from '@/lib/dates';
+
+// Regenerate the page at most every 23 hours, so dated text ("Now booking …", years of
+// experience) stays current without a rebuild
+export const revalidate = 82800;
 
 // Helper to format phone number for JSON-LD: strip to digits and prepend + for US numbers
 const formatPhoneForJsonLd = (phone: string): string => {
@@ -34,7 +39,7 @@ export default function HomePage() {
 				"@id": "https://hairbyreneeklein.com/#about",
 				"name": "Renee Klein",
 				"jobTitle": "Hair Stylist & Colorist",
-				"description": "Independent hair stylist and colorist with 21 years of experience in New York City, Denver, Savannah, and Charlotte, now based in Porto, Portugal. Specializes in lived-in blondes, naturally dimensional brunettes, and precision haircuts that grow out beautifully.",
+				"description": `Independent hair stylist and colorist with ${getYearsBehindChair()} years of experience in New York City, Denver, Savannah, and Charlotte, now based in Porto, Portugal. Specializes in lived-in blondes, naturally dimensional brunettes, and precision haircuts that grow out beautifully.`,
 				"url": "https://hairbyreneeklein.com",
 				"telephone": formatPhoneForJsonLd(siteContent.contact.phone),
 				"knowsAbout": [

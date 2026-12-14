@@ -1,22 +1,19 @@
 import React from 'react';
 import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
-import CursorBlob from './CursorBlob';
+import HeroGlow from './HeroGlow';
 import siteContent from '@/data/siteContent.json';
+import { getNowBookingMonth } from '@/lib/dates';
 
-const nowBookingMonth = (() => {
-  const d = new Date();
-  d.setMonth(d.getMonth() + 1);
-  return d.toLocaleString('default', { month: 'long' });
-})();
 
 export default function HeroSection() {
+  const nowBookingMonth = getNowBookingMonth();
   return (
     <section
       id="top"
       className="relative overflow-hidden pt-28 pb-16 sm:pt-32 md:pb-24 lg:pt-36">
       
-      <CursorBlob />
+      <HeroGlow />
       <div className="grain pointer-events-none absolute inset-0 opacity-[0.07]" aria-hidden="true" />
 
       <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
@@ -108,9 +105,8 @@ export default function HeroSection() {
 								{/* src="https://img.rocket.new/generatedImages/rocket_gen_img_1ea36d5dd-1772995190375.png" */}
                 <AppImage
 								src="/assets/images/portfolioBlonde.jpg"
-                  alt="long wavy auburn hair standing in a bright salon"
+                  alt=""
                   fill
-                  priority
                   sizes="(max-width: 1024px) 90vw, 40vw"
                   className="object-cover" />
                 

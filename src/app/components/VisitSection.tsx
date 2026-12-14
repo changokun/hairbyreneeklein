@@ -2,6 +2,7 @@ import React from 'react';
 import Icon from '@/components/ui/AppIcon';
 import siteContent from '@/data/siteContent.json';
 import hours from '@/data/hours.json';
+import { getNowBookingMonth } from '@/lib/dates';
 import { FaWhatsapp, FaInstagram, FaTiktok, FaFacebook } from 'react-icons/fa6';
 
 const policies = [
@@ -25,11 +26,6 @@ const socials: Record<string, { icon: React.JSX.Element; href: string }> = {
   "TikTok": { "icon": <FaTiktok size={33} />, "href": 'https://tiktok.com/' },
   "Facebook": { "icon": <FaFacebook size={33} />, "href": 'https://facebook.com/' },
 };
-const nowBookingMonth = (() => {
-  const d = new Date();
-  d.setMonth(d.getMonth() + 1);
-  return d.toLocaleString('default', { month: 'long' });
-})();
 
 // Helper to format 24-hour time to 12-hour format
 const formatTime = (time24: string): string => {
@@ -49,6 +45,7 @@ const getHourDisplay = (h: any): string => {
 };
 
 export default function VisitSection() {
+  const nowBookingMonth = getNowBookingMonth();
   return (
     <section id="visit" className="relative pt-16 pb-20 md:pt-24 md:pb-28 bg-secondary">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -1,7 +1,6 @@
 import type { NextConfig } from 'next';
 
 const nextConfig = {
-	productionBrowserSourceMaps: true,
 	distDir: process.env.DIST_DIR || '.next',
 
 	images: {

@@ -83,7 +83,8 @@ export default function Header() {
               </a>
             ))}
             <a
-              href="#book"
+              href={siteContent.site.bookingURL}
+              target="_blank"
               onClick={() => setOpen(false)}
               className="mt-6 flex min-h-[56px] items-center justify-center rounded-full bg-accent px-6 text-lg font-semibold text-accent-foreground"
             >
