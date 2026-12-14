@@ -24,7 +24,7 @@ The site is self-hosted, not on Netlify, even though `@netlify/plugin-nextjs` is
 
 - **Single page.** `src/app/page.tsx` puts together the sections from `src/app/components/` (Hero, About, Services, Reviews, Visit), with the shared `Header` and `Footer` from `src/components/`. Section links are in-page anchors (`#about`, `#visit`, and so on), which also serve as the JSON-LD `@id`s.
 - **Content lives in JSON.** Most business content is in `src/data/`: `siteContent.json` (name, contact, social, booking URL), `services.json` (services and prices, each with its own Setmore booking URL), and `hours.json` (a day is either `opens`/`closes` or a `message`). Edit content there rather than in the components. Pricing changes about once a year, and hours may change.
-- **Structured data.** `page.tsx` builds schema.org JSON-LD (Person + HairSalon) from those same JSON files. If you change the shape of the data, keep it valid JSON-LD.
+- **Structured data.** `page.tsx` builds schema.org JSON-LD (Person + HairSalon) from those same JSON files. If you change the shape of the data, keep it valid JSON-LD. The HairSalon's name, address and phone must match her Google Business Profile ("Hair by Renee Klein"). APO Studio is the larger studio she works inside, and its name is what's on the door. It appears as `containedInPlace`, not as the business name.
 - **Reviews** are currently hard-coded in `ReviewsSection.tsx`. The plan is to fetch them automatically from Google Business Profile.
 - **Booking** goes through Setmore (`reneeklein.setmore.com`), not through the site.
 - **Icons**: `components/ui/AppIcon` looks up Heroicons by string name (for example, `"ScissorsIcon"` in `services.json`). Unknown names fall back to a question-mark icon.

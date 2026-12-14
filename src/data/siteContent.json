@@ -28,6 +28,11 @@
 		"postalCode": "4100-109",
 		"phone": "+1 719 243 7551",
 		"comment": "client does not want her email on site",
+		"venue": "APO Studio",
+		"latitude": 41.159988,
+		"longitude": -8.637871,
+		"googleBusinessProfileURL": "https://www.google.com/search?kgmid=/g/11zzynl7mq",
+		"priceRange": "€€",
 		"sms": "+1 719 243 7551"
 	},
 	"payments": {
