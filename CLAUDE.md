@@ -18,7 +18,7 @@ There is no test suite. There is also no lint script, even though the README lis
 
 ## Deployment
 
-The site is self-hosted, not on Netlify, even though `@netlify/plugin-nextjs` is in devDependencies. To deploy: push to GitHub, then on the server (`ssh nodejs@hairbyreneeklein`) run `cd hairbyreneeklein.com && git pull && npm run build && pm2 restart hairbyreneeklein`. nginx (`nginx.conf` in the repo, for reference) terminates TLS and proxies to the Node process.
+The site is self-hosted, not on Netlify, even though `@netlify/plugin-nextjs` is in devDependencies. To deploy: push to GitHub, then on the server run `ssh nodejs@hairbyreneeklein 'cd /var/www/hairbyreneeklein && npm run deploy'`. The `deploy` script in `package.json` runs `git pull && npm run build && pm2 restart hairbyreneeklein`. It doesn't run `npm install`, so after a dependency change, run `npm ci` on the server first. pm2 runs the site as `hairbyreneeklein` (`npm run serve`). The same server and pm2 also run other sites (the tailgate sites), so only restart `hairbyreneeklein`. nginx (`nginx.conf` in the repo, for reference) terminates TLS and proxies to the Node process.
 
 ## Architecture
 
