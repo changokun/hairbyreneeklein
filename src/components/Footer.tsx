@@ -21,7 +21,7 @@ const socialIcons: Record<string, string> = {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border bg-background pb-28 md:pb-0">
+    <footer className="border-t border-border bg-background">
       <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-8 px-4 py-14 sm:px-6 md:flex-row md:items-center lg:px-8">
         <div className="flex items-center gap-2">
           <span className="font-display text-lg tracking-tight text-foreground">Hair by Renee</span>

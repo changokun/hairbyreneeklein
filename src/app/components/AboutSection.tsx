@@ -1,16 +1,15 @@
 import React from 'react';
 import AppImage from '@/components/ui/AppImage';
 import siteContent from '@/data/siteContent.json';
-
-const yearsBehindChair = Math.floor((Date.now() - new Date(2005, 8, 1).getTime()) / (1000 * 60 * 60 * 24 * 365))
-
-const stats = [
-{ value: yearsBehindChair, label: 'years behind the chair' },
-{ value: '4,800+', label: 'color appointments completed' },
-{ value: '86%', label: 'of clients rebook in-studio' }];
-
+import { getYearsBehindChair } from '@/lib/dates';
 
 export default function AboutSection() {
+  const yearsBehindChair = getYearsBehindChair();
+  const stats = [
+  { value: yearsBehindChair, label: 'years behind the chair' },
+  { value: '4,800+', label: 'color appointments completed' },
+  { value: '86%', label: 'of clients rebook in-studio' }];
+
   return (
     <section id="about" className="relative bg-secondary pt-16 pb-20 md:pt-24 md:pb-28">
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
