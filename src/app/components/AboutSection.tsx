@@ -16,10 +16,10 @@ export default function AboutSection() {
         <div className="lg:col-span-5" data-reveal>
           <div className="relative">
             <div className="overflow-hidden rounded-[2.5rem] bg-muted">
-              <div className="relative h-[420px] w-full sm:h-[520px]">
+              <div className="relative aspect-[3/4] w-full">
                 <AppImage
-                  src="/assets/images/reneeBlackTop.jpg"
-                  alt="Portrait of Renee Klein, hair stylist and owner of hairbyreneeklein, smiling in her salon"
+                  src="/assets/images/reneeAboutPortrait.jpg"
+                  alt="Renee Klein, hair stylist, smiling in her studio among plants"
                   fill
                   sizes="(max-width: 1024px) 90vw, 40vw"
                   className="object-cover object-top" />
