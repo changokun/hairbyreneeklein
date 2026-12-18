@@ -33,10 +33,10 @@ export const metadata: Metadata = {
 		description: 'Renee Klein is styling women’s hair in Porto, Portugal offering color, cuts, extensions and blowouts with a trusted American stylist.',
 		images: [
 			{
-				url: '/assets/images/socialShare-1200x630.jpg',
+				url: '/assets/images/socialShare-trio-1200x630.jpg',
 				width: 1200,
 				height: 630,
-				alt: 'Renee Klein smiling in her studio in Porto',
+				alt: 'Renee Klein smiling among plants in her Porto studio, between photos of a styling chair and three wash sinks',
 			},
 		],
 	},
