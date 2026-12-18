@@ -38,7 +38,7 @@ export default function HeroSection() {
             data-reveal
             data-reveal-delay="200"
             className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-						Cuts, color, and styling by {siteContent.site.firstName} {siteContent.site.lastName}. Thoughtful, personalized hair with lived-in color, effortless cuts, and results that work for your life — not just the day you leave the salon.
+						Balayage, lived-in color, and effortless cuts by {siteContent.site.firstName} {siteContent.site.lastName}, an English-speaking stylist in Porto. Your hair should work for your life, not just the day you leave the salon.
           </p>
 
           <div
