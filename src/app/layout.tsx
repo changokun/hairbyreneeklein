@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
 	metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
-	title: 'hairbyrenee — Color, Cuts & Blowouts in Porto',
+	title: 'Hair by Renee Klein | Hair Stylist & Colorist in Porto',
 	description:
 		'Renee Klein is styling women’s hair in Porto, Portugal offering color, cuts, extensions and blowouts with a trusted American stylist.',
 	alternates: { canonical: '/' },

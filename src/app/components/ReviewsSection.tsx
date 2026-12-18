@@ -1,7 +1,7 @@
-'use client';
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Icon from '@/components/ui/AppIcon';
 import siteContent from '@/data/siteContent.json';
+import ReviewsGrid, { Stars } from './ReviewsGrid';
 
 const breakdown = [
   { stars: 5, pct: 100 },
@@ -195,11 +195,12 @@ const reviews = [
 // A review plus the layout classes the shuffle assigns to it
 type Review = (typeof reviews)[number] & { gridClasses?: string };
 
-let pageBreakOn = 0
 // special shuffle that keeps pairs of similar-length quotes together
-const shuffleArray = (array: Review[]): Review[] => {
+// pageBreakOn is how many reviews to show before "View all"
+const shuffleArray = (array: Review[]): { shuffled: Review[]; pageBreakOn: number } => {
+	let pageBreakOn = 0
 	// first sort the array on quote.length
-	let pile = [...array]
+	let pile = array.map(r => ({ ...r }))
 	let first: Review | false = false;
 	while(! first) {
 		let i = Math.floor(Math.random() * pile.length)
@@ -295,7 +296,7 @@ const shuffleArray = (array: Review[]): Review[] => {
 	// console.log('ret', ret)
 	// ret.map(i => console.log(i.quote.length))
 
-	return ret
+	return { shuffled: ret, pageBreakOn }
 }
 
 const shuffleArrayXXX = <T,>(array: T[]): T[] => {
@@ -308,16 +309,6 @@ const shuffleArrayXXX = <T,>(array: T[]): T[] => {
 };
 
 
-
-function Stars({ count = 5 }: { count?: number }) {
-  return (
-    <div className="flex text-accent" aria-label={`${count} out of 5 stars`}>
-      {Array.from({ length: count }).map((_, i) => (
-        <Icon key={i} name="StarIcon" variant="solid" size={18} />
-      ))}
-    </div>
-  );
-}
 
 const formatRelativeDate = (dateString: string): string | null => {
   const date = new Date(dateString);
@@ -340,19 +331,19 @@ const formatRelativeDate = (dateString: string): string | null => {
 
 
 
+// Server component, so the reviews are in the HTML that search engines receive.
+// The order reshuffles each time the page is regenerated (see `revalidate` in app/page.tsx).
 export default function ReviewsSection() {
-  const [shuffledReviews, setShuffledReviews] = useState<Review[]>([]);
-	const [showAllReviews, setShowAllReviews] = useState(false);
-  useEffect(() => {
-		let rs = shuffleArray(reviews)
-    setShuffledReviews(rs);
-  }, []);
-  
-  if (shuffledReviews.length === 0) return null;
+	const { shuffled, pageBreakOn } = shuffleArray(reviews);
+	// Dates are formatted here so the server and browser can't disagree about "now"
+	const cards = shuffled.map(r => ({
+		name: r.name,
+		service: r.service,
+		quote: r.quote,
+		dateLabel: formatRelativeDate(r.date),
+		gridClasses: r.gridClasses ?? '',
+	}));
 
-	let havePageBreak = false
-
-// console.log('shuffledReviews', shuffledReviews)
   return (
     <section id="reviews" className="relative bg-primary pt-16 pb-20 text-primary-foreground md:pt-24 md:pb-24">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -365,7 +356,7 @@ export default function ReviewsSection() {
           </h2>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[minmax(200px,auto)]">
+        <ReviewsGrid reviews={cards} pageBreakOn={pageBreakOn}>
           {/* Aggregate panel as first card */}
           <article
             data-reveal
@@ -376,7 +367,7 @@ export default function ReviewsSection() {
               <p className="font-display text-8xl leading-none text-primary">5.0</p>
               <div className="mt-3 flex items-center gap-3">
                 <Stars />
-                <span className="text-[15px] text-muted-foreground">{shuffledReviews.length} verified reviews</span>
+                <span className="text-[15px] text-muted-foreground">{shuffled.length} verified reviews</span>
               </div>
             </div>
 
@@ -404,57 +395,7 @@ export default function ReviewsSection() {
               Read all reviews on Google <Icon name="ArrowUpRightIcon" size={18} />
             </a> */}
           </article>
-
-          {/* Review cards - shuffled */}
-          {shuffledReviews.map((r, i) => {
-            if (r.quote.indexOf(' ') === -1) return null;
-						// Only render first 6 when collapsed, or all when expanded
-						if (!showAllReviews && i >= pageBreakOn) return null;
-
-						// Determine if this review is newly revealed (for animation)
-						const isNewlyRevealed = showAllReviews && i >= pageBreakOn;
-
-            return (
-              <article
-                key={r.name + i}
-								data-reveal
-								data-reveal-delay="100"
-                className={`flex flex-col justify-between rounded-[2rem] border border-primary-foreground/15 bg-primary-foreground/5 p-7 backdrop-blur-sm ${r.gridClasses ? r.gridClasses : ''} ${
-									isNewlyRevealed ? 'animate-fadeInUp opacity-0' : ''
-								}`}
-              >
-                <div>
-                  <Stars />
-									{/* {r.quote.length} | 
-									{r.gridClasses} */}
-                  <p className="font-display mt-4 text-xl leading-snug sm:text-2xl">“{r.quote}”</p>
-                </div>
-                <div className="mt-6 flex items-center justify-between gap-3 border-t border-primary-foreground/15 pt-4">
-                  <div>
-                    <p className="text-[16px] font-semibold">{r.name}</p>
-                    <p className="text-[15px] text-primary-foreground/70">{formatRelativeDate(r.date)}</p>
-                  </div>
-                  {r.service && r.service.indexOf('SSS') === -1 && (
-                    <span className="rounded-full bg-accent px-4 py-1 text-[15px] font-medium text-accent-foreground max-w-[50%] truncate">
-                      {r.service}
-                    </span>
-                  )}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-				{!showAllReviews && shuffledReviews.length > 6 && (
-					<div className="mt-8 text-center">
-						<button
-							onClick={() => setShowAllReviews(true)}
-							className="text-[15px] text-primary-foreground/70 hover:text-primary-foreground underline underline-offset-4 transition-colors"
-						>
-							View all {shuffledReviews.length} reviews
-						</button>
-					</div>
-				)}
+        </ReviewsGrid>
 
         <div data-reveal className="mt-12 flex justify-center">
           <a
