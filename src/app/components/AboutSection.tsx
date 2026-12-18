@@ -48,7 +48,7 @@ export default function AboutSection() {
         <div className="flex flex-col justify-between lg:col-span-7">
           <div>
             <p data-reveal className="text-[15px] font-semibold uppercase tracking-[0.2em] text-accent">
-              Meet your English-speaking stylist
+              Meet your New Stylist
             </p>
             <h2
               data-reveal
