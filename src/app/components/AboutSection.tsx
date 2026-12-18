@@ -48,7 +48,7 @@ export default function AboutSection() {
         <div className="flex flex-col justify-between lg:col-span-7">
           <div>
             <p data-reveal className="text-[15px] font-semibold uppercase tracking-[0.2em] text-accent">
-              Meet your New Stylist
+              Meet your English-speaking stylist
             </p>
             <h2
               data-reveal
@@ -61,7 +61,7 @@ export default function AboutSection() {
               data-reveal-delay="200"
               className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">
               <p>
-								With {yearsBehindChair} years of experience working in New York City, Denver, Savannah, and Charlotte, Renee Klein brings a thoughtful, personalized approach to Porto. Her work focuses on lived-in blondes, naturally dimensional brunettes, and precision haircuts that grow out beautifully and are easy to style at home. With a focus on continued education and a strong foundation in cutting, color, and finishing, Renee creates hair that feels natural, effortless, and entirely your own — designed to look just as good weeks after your appointment as it does when you leave the salon.
+								With {yearsBehindChair} years of experience in New York City, Denver, Savannah, and Charlotte, Renee Klein now cuts and colors hair in Porto. Her work focuses on lived-in blondes, naturally dimensional brunettes, and precision haircuts that grow out beautifully and are easy to style at home. She takes a thoughtful, personal approach and keeps up her training, so your hair feels like your own and looks just as good weeks after your appointment as it does when you leave the salon.
               </p>
             </div>
           </div>

@@ -1,6 +1,8 @@
 import React from 'react';
 import type { Metadata, Viewport } from 'next';
 import { DM_Sans, Fraunces } from 'next/font/google';
+import siteContent from '@/data/siteContent.json';
+import { getYearsBehindChair } from '@/lib/dates';
 import '../styles/tailwind.css';
 
 const dmSans = DM_Sans({
@@ -22,35 +24,46 @@ export const viewport: Viewport = {
 	initialScale: 1,
 };
 
-export const metadata: Metadata = {
-	metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
-	title: 'Hair by Renee Klein | Hair Stylist & Colorist in Porto',
-	description:
-		'Renee Klein is styling women’s hair in Porto, Portugal offering color, cuts, extensions and blowouts with a trusted American stylist.',
-	alternates: { canonical: '/' },
-	openGraph: {
-		title: 'hairbyrenee — Women’s Hair in Porto',
-		description: 'Renee Klein is styling women’s hair in Porto, Portugal offering color, cuts, extensions and blowouts with a trusted American stylist.',
-		images: [
-			{
-				url: '/assets/images/socialShare-trio-1200x630.jpg',
-				width: 1200,
-				height: 630,
-				alt: 'Renee Klein smiling among plants in her Porto studio, between photos of a styling chair and three wash sinks',
-			},
-		],
-	},
-	twitter: {
-		card: 'summary_large_image',
-	},
-	icons: {
-		icon: [
-			{ url: '/assets/icons/favicon.ico', type: 'image/x-icon' },
-			{ url: '/assets/icons/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
-		],
-		apple: '/assets/icons/apple-touch-icon.png',
-	},
-};
+const title = 'Hair by Renee Klein | Hair Stylist & Colorist in Porto';
+
+// A function rather than a constant, so the years of experience stay current when the page
+// is regenerated (see `revalidate` in page.tsx)
+export function generateMetadata(): Metadata {
+	const description = `Balayage, lived-in color and precision cuts in Porto, Portugal, by an English-speaking American stylist with ${getYearsBehindChair()} years of experience. Book online.`;
+
+	return {
+		metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+		title,
+		description,
+		alternates: { canonical: '/' },
+		openGraph: {
+			title,
+			description,
+			siteName: siteContent.site.name,
+			url: '/',
+			type: 'website',
+			locale: 'en_US',
+			images: [
+				{
+					url: '/assets/images/socialShare-trio-1200x630.jpg',
+					width: 1200,
+					height: 630,
+					alt: 'Renee Klein smiling among plants in her Porto studio, between photos of a styling chair and three wash sinks',
+				},
+			],
+		},
+		twitter: {
+			card: 'summary_large_image',
+		},
+		icons: {
+			icon: [
+				{ url: '/assets/icons/favicon.ico', type: 'image/x-icon' },
+				{ url: '/assets/icons/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+			],
+			apple: '/assets/icons/apple-touch-icon.png',
+		},
+	};
+}
 
 
 export default function RootLayout({
