@@ -81,7 +81,7 @@ export default function HomePage() {
 				// Must match the Google Business Profile name exactly
 				"name": siteContent.site.name,
 				"url": "https://hairbyreneeklein.com",
-				"image": "https://hairbyreneeklein.com/assets/images/socialShare-1200x630.jpg",
+				"image": "https://hairbyreneeklein.com/assets/images/socialShare-trio-1200x630.jpg",
 				"telephone": formatPhoneForJsonLd(siteContent.contact.phone),
 				"priceRange": siteContent.contact.priceRange,
 				"geo": {
