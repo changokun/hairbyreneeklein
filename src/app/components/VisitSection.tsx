@@ -51,7 +51,7 @@ export default function VisitSection() {
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p data-reveal className="text-[15px] font-semibold uppercase tracking-[0.2em] text-accent">
-            Visit the studio in Porto
+            Visit the studio
           </p>
           <h2 data-reveal data-reveal-delay="100" className="font-display text-display-lg mt-4 font-medium text-foreground">
             Easy to find. Easy to book.
