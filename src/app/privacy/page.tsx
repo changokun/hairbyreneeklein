@@ -62,7 +62,7 @@ const versions: Version[] = [
           },
           {
             term: 'Visitor statistics',
-            text: 'We use Umami, hosted by the website’s developer, to see which pages are visited. It records the page, the referring site, browser, device type, language and approximate location. Your IP address is used to work out the location and to create a code that counts visits. Legal basis: our legitimate interest in understanding how the site is used.',
+            text: 'We use Umami, hosted by the website’s developer, to see which pages are visited. It records the page, the referring site, browser, device type, language and approximate location. Your IP address is used to work out the location and to create a code that counts visits, but is not stored with the statistics. Legal basis: our legitimate interest in understanding how the site is used.',
           },
           {
             term: 'Google reviews',
@@ -183,7 +183,7 @@ const versions: Version[] = [
           },
           {
             term: 'Estatísticas de visitas',
-            text: 'Usamos o Umami, alojado pelo responsável técnico pelo site, para saber que páginas são visitadas. Regista a página, o site de origem, o navegador, o tipo de dispositivo, o idioma e a localização aproximada. O seu endereço IP é usado para determinar a localização e criar um código que conta as visitas. Fundamento: o interesse legítimo em compreender a utilização do site.',
+            text: 'Usamos o Umami, alojado pelo responsável técnico pelo site, para saber que páginas são visitadas. Regista a página, o site de origem, o navegador, o tipo de dispositivo, o idioma e a localização aproximada. O seu endereço IP é usado para determinar a localização e criar um código que conta as visitas, mas não é guardado com as estatísticas. Fundamento: o interesse legítimo em compreender a utilização do site.',
           },
           {
             term: 'Avaliações do Google',
