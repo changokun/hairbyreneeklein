@@ -6,9 +6,9 @@ import Icon from '@/components/ui/AppIcon';
 import siteContent from '@/data/siteContent.json';
 
 const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Visit', href: '#visit' },
+  { label: 'About', href: '/#about' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Visit', href: '/#visit' },
 ];
 // { label: 'Reviews', href: '#reviews' },
 

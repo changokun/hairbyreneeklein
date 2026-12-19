@@ -1,0 +1,14 @@
+{
+  "comment": "Shown on /imprint. The email is legally required there, for complaints and legal matters only. Kept out of siteContent.json because client components import that file, which would ship the email to every page.",
+  "name": "Renee Klein",
+  "nif": "328915440",
+  "email": "kleinrenee86@gmail.com",
+  "complaintsBookURL": "https://www.livroreclamacoes.pt/",
+  "arbitration": {
+    "name": "CICAP – Tribunal Arbitral de Consumo",
+    "address": "Rua Damião de Góis 31, Loja 6, 4050-225 Porto",
+    "phone": "+351 22 550 83 49",
+    "email": "cicap@cicap.pt",
+    "url": "https://cicap.pt/"
+  }
+}
