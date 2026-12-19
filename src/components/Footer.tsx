@@ -12,14 +12,6 @@ const footerLinks = [
 ];
 // { label: 'Reviews', href: '#reviews' },
 
-const socialIcons: Record<string, string> = {
-  instagram: 'CameraIcon',
-  facebook: 'UserGroupIcon',
-  tiktok: 'PlayIcon',
-  email: 'EnvelopeIcon',
-  phone: 'PhoneIcon',
-};
-
 export default function Footer() {
   return (
     <footer className="border-t border-border bg-background">
@@ -40,28 +32,6 @@ export default function Footer() {
             </a>
           ))}
         </nav>
-
-        <div className="flex flex-col gap-2 md:items-end">
-          <div className="flex items-center gap-2">
-            {siteContent?.social &&
-              Object.entries(siteContent.social).map(([key, url]) => {
-                if (!url || typeof url !== 'string' || !url.includes('http')) return null;
-                const iconName = socialIcons[key] || 'GlobeAltIcon';
-                const ariaLabel = `hairbyrenee on ${key.charAt(0).toUpperCase() + key.slice(1)}`;
-                return (
-                  <a
-                    key={key}
-                    href={url}
-                    aria-label={ariaLabel}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-secondary"
-										target="_blank"
-                  >
-                    <Icon name={iconName} size={20} />
-                  </a>
-                );
-              })}
-          </div>
-        </div>
       </div>
 
       <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-8 gap-y-2 border-t border-border px-4 py-6 sm:px-6 lg:px-8">

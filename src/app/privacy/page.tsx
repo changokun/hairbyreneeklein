@@ -113,21 +113,21 @@ const versions: Version[] = [
         items: [
           {
             term: 'Bookings and messages',
-            text: 'While you are a client, and afterwards only as long as needed to handle questions or claims.',
+            text: 'Up to 24 months after your last appointment or message.',
           },
           {
             term: 'Allergies and sensitivities',
-            text: 'Until you withdraw consent or stop being a client.',
+            text: 'Until you withdraw consent, or up to 24 months after your last appointment.',
           },
           { term: 'Invoices', text: 'For the period required by tax law.' },
           {
             term: 'Complaints',
             text: 'Until resolved, and then for as long as the law requires.',
           },
-          { term: 'Server logs', text: 'Only as long as needed for security and troubleshooting.' },
+          { term: 'Server logs', text: 'Up to 24 months.' },
           {
             term: 'Visitor statistics',
-            text: 'As long as they are useful for comparing visits over time.',
+            text: 'Up to 24 months.',
           },
         ],
       },
@@ -234,11 +234,11 @@ const versions: Version[] = [
         items: [
           {
             term: 'Marcações e mensagens',
-            text: 'Enquanto for cliente e, depois, apenas o tempo necessário para tratar questões ou reclamações.',
+            text: 'Até 24 meses após a sua última marcação ou mensagem.',
           },
           {
             term: 'Alergias e sensibilidades',
-            text: 'Até retirar o consentimento ou deixar de ser cliente.',
+            text: 'Até retirar o consentimento ou, no máximo, 24 meses após a sua última marcação.',
           },
           { term: 'Faturas', text: 'Durante o prazo exigido pela lei fiscal.' },
           {
@@ -247,11 +247,11 @@ const versions: Version[] = [
           },
           {
             term: 'Registos do servidor',
-            text: 'Apenas o tempo necessário para segurança e resolução de problemas.',
+            text: 'Até 24 meses.',
           },
           {
             term: 'Estatísticas de visitas',
-            text: 'Enquanto forem úteis para comparar visitas ao longo do tempo.',
+            text: 'Até 24 meses.',
           },
         ],
       },
