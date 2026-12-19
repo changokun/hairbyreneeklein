@@ -4,8 +4,9 @@ import siteContent from '@/data/siteContent.json';
 import ReviewsGrid from './ReviewsGrid';
 
 // All of these are Google reviews of one salon Renee worked at before Porto, and are labelled that
-// way on the page. Don't call them "verified" or add an average score: both would be misleading
-// under Portuguese law (DL 57/2008), because the reviews are hand-picked and nobody checks them.
+// way on the page. Renee knows each reviewer was her client. Portuguese law (DL 57/2008) requires
+// the page to say whether that is checked and how, so only add reviews she can confirm. Don't add
+// an average score: the reviews are hand-picked, so it would be misleading.
 const reviews = [
   {
     name: 'Hannah Cartwright',
@@ -367,7 +368,7 @@ export default function ReviewsSection() {
               </p>
             </div>
             <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
-              Reviews are written on Google. We don’t check that each reviewer was a client.
+              Every reviewer was Renee’s client. She confirmed this from her own knowledge of them.
             </p>
           </article>
         </ReviewsGrid>
