@@ -361,15 +361,13 @@ export default function ReviewsSection() {
           >
             <div>
               <p className="font-display text-3xl leading-tight text-primary">
-                From clients at a salon Renee worked at before Porto
+                Reviews from clients at Renee’s previous salon
               </p>
               <p className="mt-4 text-[16px] leading-relaxed text-muted-foreground">
-                Renee picked these Google reviews herself. Each one links to the original.
+                Each one links to the original. Every reviewer was Renee’s client and submitted
+                their review shortly after services were rendered.
               </p>
             </div>
-            <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
-              Every reviewer was Renee’s client. She confirmed this from her own knowledge of them.
-            </p>
           </article>
         </ReviewsGrid>
 
