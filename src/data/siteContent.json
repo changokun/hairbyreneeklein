@@ -27,13 +27,16 @@
 		"region": "Porto",
 		"postalCode": "4100-109",
 		"phone": "+1 719 243 7551",
-		"comment": "client does not want her email on site",
+		"comment": "Never show her email here or use it for booking. It appears only on the imprint (see legal.json).",
 		"venue": "APO Studio",
 		"latitude": 41.159988,
 		"longitude": -8.637871,
 		"googleBusinessProfileURL": "https://www.google.com/search?kgmid=/g/11zzynl7mq",
 		"priceRange": "€€",
 		"sms": "+1 719 243 7551"
+	},
+	"pricing": {
+		"vatNote": "VAT is included in all prices."
 	},
 	"payments": {
 		"comment": "To accept a new method, add it to 'accepted' (use 'icon' for a Heroicon name or 'logo' for an image in /public). 'note' is optional.",

@@ -160,7 +160,7 @@ export default function ServicesSection() {
             </h2>
           </div>
           <p data-reveal data-reveal-delay="200" className="max-w-sm text-lg text-muted-foreground">
-            Final pricing is confirmed at your appointment, based on length and density.
+            {siteContent.pricing.vatNote} Final pricing is confirmed at your appointment, based on length and density.
             {' '}Accepted payment:{' '}
             {new Intl.ListFormat('en', { type: 'disjunction' }).format(
               siteContent.payments.accepted.map((method) => method.name)

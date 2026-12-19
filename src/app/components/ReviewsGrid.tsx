@@ -6,6 +6,7 @@ type ReviewCard = {
   name: string;
   service: string;
   quote: string;
+  url: string;
   dateLabel: string | null;
   gridClasses: string;
 };
@@ -13,11 +14,11 @@ type ReviewCard = {
 type ReviewsGridProps = {
   reviews: ReviewCard[];
   pageBreakOn: number;
-  // The aggregate panel, shown as the first card
+  // The panel saying where the reviews come from, shown as the first card
   children: React.ReactNode;
 };
 
-export function Stars({ count = 5 }: { count?: number }) {
+function Stars({ count = 5 }: { count?: number }) {
   return (
     <div className="flex text-accent" aria-label={`${count} out of 5 stars`}>
       {Array.from({ length: count }).map((_, i) => (
@@ -61,7 +62,17 @@ export default function ReviewsGrid({ reviews, pageBreakOn, children }: ReviewsG
               <div className="mt-6 flex items-center justify-between gap-3 border-t border-primary-foreground/15 pt-4">
                 <div>
                   <p className="text-[16px] font-semibold">{r.name}</p>
-                  <p className="text-[15px] text-primary-foreground/70">{r.dateLabel}</p>
+                  <p className="text-[15px] text-primary-foreground/70">
+                    {r.dateLabel}, at a previous salon
+                  </p>
+                  <a
+                    href={r.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[15px] text-primary-foreground/70 underline underline-offset-4 transition-colors hover:text-primary-foreground"
+                  >
+                    Read on Google
+                  </a>
                 </div>
                 {r.service && r.service.indexOf('SSS') === -1 && (
                   <span className="rounded-full bg-accent px-4 py-1 text-[15px] font-medium text-accent-foreground max-w-[50%] truncate">

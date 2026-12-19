@@ -3,12 +3,17 @@ import Icon from '@/components/ui/AppIcon';
 import siteContent from '@/data/siteContent.json';
 import hours from '@/data/hours.json';
 import { getNowBookingMonth } from '@/lib/dates';
+import ClickToLoadMap from './ClickToLoadMap';
 import { FaWhatsapp, FaInstagram, FaTiktok, FaFacebook } from 'react-icons/fa6';
 
+// The second line reflects the 14-day right to cancel bookings made at a distance (DL 24/2014).
+// Keep the terms on Setmore the same as these.
 const policies = [
-  'Cancel or reschedule at least 24 hours ahead at no charge.',
-  'Late cancellations and no-shows are charged 50% of the booked service.',
-  'Arriving more than 15 minutes late may require rescheduling.'
+  'Cancel or reschedule free of charge up to 24 hours before your appointment.',
+  'Booked less than 14 days ago? You can cancel free of charge right up until your appointment starts.',
+  'Otherwise, cancelling with less than 24 hours’ notice costs 50% of the booked service.',
+  'Missing your appointment without cancelling always costs 50% of the booked service.',
+  'Arriving more than 15 minutes late may require rescheduling.',
 ];
 
 
@@ -89,13 +94,9 @@ export default function VisitSection() {
               </p>
               <div className="mt-6 overflow-hidden rounded-2xl border border-border">
 								{/* src={`https://www.google.com/maps?q=APO+Studio+Porto&output=embed`} */}
-                <iframe
+                <ClickToLoadMap
                   title="Map showing hairbyrenee salon location in Porto, Portugal"
                   src={`https://www.google.com/maps?q=APO+Studio+${siteContent.contact.addressLine1.replace(/\s/g, '+')},+${siteContent.contact.postalCode}+${siteContent.contact.city},+Portugal&output=embed`}
-                  className="h-64 w-full"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
                 />
               </div>
             </div>
