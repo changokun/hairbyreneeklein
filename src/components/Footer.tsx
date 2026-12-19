@@ -71,6 +71,12 @@ export default function Footer() {
         >
           Imprint
         </Link>
+        <Link
+          href="/privacy"
+          className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+        >
+          Privacy
+        </Link>
         {/* Portuguese law requires this link to be visible and prominent on the site */}
         <a
           href={legal.complaintsBookURL}

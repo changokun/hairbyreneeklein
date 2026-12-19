@@ -1,5 +1,5 @@
 {
-  "comment": "Shown on /imprint. The email is legally required there, for complaints and legal matters only. Kept out of siteContent.json because client components import that file, which would ship the email to every page.",
+  "comment": "Shown on /imprint and /privacy. The email is legally required there, for complaints, legal and privacy matters only. Kept out of siteContent.json because client components import that file, which would ship the email to every page.",
   "name": "Renee Klein",
   "nif": "328915440",
   "email": "kleinrenee86@gmail.com",
