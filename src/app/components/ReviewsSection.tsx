@@ -1,17 +1,11 @@
 import React from 'react';
 import Icon from '@/components/ui/AppIcon';
 import siteContent from '@/data/siteContent.json';
-import ReviewsGrid, { Stars } from './ReviewsGrid';
+import ReviewsGrid from './ReviewsGrid';
 
-const breakdown = [
-  { stars: 5, pct: 100 },
-  { stars: 4, pct: 0 },
-  { stars: 3, pct: 0 },
-  { stars: 2, pct: 0 },
-  { stars: 1, pct: 0 },
-];
-
-
+// All of these are Google reviews of one salon Renee worked at before Porto, and are labelled that
+// way on the page. Don't call them "verified" or add an average score: both would be misleading
+// under Portuguese law (DL 57/2008), because the reviews are hand-picked and nobody checks them.
 const reviews = [
   {
     name: 'Hannah Cartwright',
@@ -340,6 +334,7 @@ export default function ReviewsSection() {
 		name: r.name,
 		service: r.service,
 		quote: r.quote,
+		url: r.ref,
 		dateLabel: formatRelativeDate(r.date),
 		gridClasses: r.gridClasses ?? '',
 	}));
@@ -357,43 +352,23 @@ export default function ReviewsSection() {
         </div>
 
         <ReviewsGrid reviews={cards} pageBreakOn={pageBreakOn}>
-          {/* Aggregate panel as first card */}
+          {/* Says where the reviews come from; shown as the first card */}
           <article
             data-reveal
             data-reveal-delay="100"
             className="flex flex-col justify-between rounded-[2rem] bg-background p-8 text-foreground"
           >
             <div>
-              <p className="font-display text-8xl leading-none text-primary">5.0</p>
-              <div className="mt-3 flex items-center gap-3">
-                <Stars />
-                <span className="text-[15px] text-muted-foreground">{shuffled.length} verified reviews</span>
-              </div>
+              <p className="font-display text-3xl leading-tight text-primary">
+                From clients at a salon Renee worked at before Porto
+              </p>
+              <p className="mt-4 text-[16px] leading-relaxed text-muted-foreground">
+                Renee picked these Google reviews herself. Each one links to the original.
+              </p>
             </div>
-
-            <ul className="mt-8 space-y-3">
-              {breakdown.map((b) => (
-                <li key={b.stars} className="flex items-center gap-3">
-                  <span className="w-4 text-[15px] font-medium">{b.stars}</span>
-                  <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-secondary">
-                    <div
-                      className={`h-full rounded-full bg-accent ${b.pct === 0 ? 'w-0' : ''}`}
-                      style={b.pct === 0 ? undefined : { width: `${b.pct}%` }}
-                    />
-                  </div>
-                  <span className="w-10 text-right text-[15px] text-muted-foreground">{b.pct}%</span>
-                </li>
-              ))}
-            </ul>
-
-            {/* <a
-              href="https://www.google.com/maps/search/?api=1&query=Porto+Portugal+hair+salon"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex min-h-[48px] items-center gap-2 text-[15px] font-semibold text-primary underline-offset-4 hover:underline"
-            >
-              Read all reviews on Google <Icon name="ArrowUpRightIcon" size={18} />
-            </a> */}
+            <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
+              Reviews are written on Google. We don’t check that each reviewer was a client.
+            </p>
           </article>
         </ReviewsGrid>
 

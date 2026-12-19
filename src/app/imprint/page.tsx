@@ -26,6 +26,7 @@ const versions = [
     complaintsHeading: 'Complaints',
     complaints:
       'If something isn’t right, please get in touch first so it can be fixed. You can also file a complaint at any time in the official electronic complaints book:',
+    complaintsProfile: `${site.name} in the complaints book`,
     disputesHeading: 'Consumer disputes',
     disputes:
       'If a dispute can’t be settled directly, consumers can take it to this alternative dispute resolution body:',
@@ -41,6 +42,7 @@ const versions = [
     complaintsHeading: 'Reclamações',
     complaints:
       'Se algo não correu bem, entre primeiro em contacto para que se possa resolver. Pode também apresentar uma reclamação, em qualquer altura, no Livro de Reclamações Eletrónico:',
+    complaintsProfile: `${site.name} no Livro de Reclamações`,
     disputesHeading: 'Litígios de consumo',
     disputes:
       'Em caso de litígio que não seja possível resolver diretamente, o consumidor pode recorrer a esta entidade de resolução alternativa de litígios de consumo:',
@@ -109,7 +111,7 @@ export default function ImprintPage() {
               <p className="mt-3">{v.complaints}</p>
               <p className="mt-2">
                 <a
-                  href={legal.complaintsBookURL}
+                  href={legal.complaintsBook.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={linkClass}
@@ -117,6 +119,18 @@ export default function ImprintPage() {
                   <span lang="pt">Livro de Reclamações</span> (livroreclamacoes.pt)
                 </a>
               </p>
+              {legal.complaintsBook.profileURL && (
+                <p className="mt-2">
+                  <a
+                    href={legal.complaintsBook.profileURL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    {v.complaintsProfile}
+                  </a>
+                </p>
+              )}
 
               <h3 className="font-display mt-10 text-2xl text-card-foreground">
                 {v.disputesHeading}

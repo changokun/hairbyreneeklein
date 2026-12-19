@@ -79,7 +79,7 @@ export default function Footer() {
         </Link>
         {/* Portuguese law requires this link to be visible and prominent on the site */}
         <a
-          href={legal.complaintsBookURL}
+          href={legal.complaintsBook.url}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-[44px] items-center gap-2 text-[15px] font-semibold text-foreground underline underline-offset-4"

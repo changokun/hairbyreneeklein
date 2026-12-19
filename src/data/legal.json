@@ -3,7 +3,11 @@
   "name": "Renee Klein",
   "nif": "328915440",
   "email": "kleinrenee86@gmail.com",
-  "complaintsBookURL": "https://www.livroreclamacoes.pt/",
+  "complaintsBook": {
+    "comment": "url is the official platform, which the law requires the site to link to. profileURL is pending: paste the link to her own page there and the imprint will link to it as well.",
+    "url": "https://www.livroreclamacoes.pt/inicio",
+    "profileURL": ""
+  },
   "arbitration": {
     "name": "CICAP – Tribunal Arbitral de Consumo",
     "address": "Rua Damião de Góis 31, Loja 6, 4050-225 Porto",
