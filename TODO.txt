@@ -2,3 +2,93 @@ https://developers.google.com/my-business/content/review-data
 
 
 make a nice 404 page
+
+
+============================================================
+SEARCH AND AI VISIBILITY (from the audit of 31 December 2026)
+============================================================
+(n) = item number in the audit. This repo is public, so keep private details out of this file.
+
+
+ASK RENEE (other items wait on these)
+
+[ ] Setmore says all-over color is €110, the site says €120. Which is right? (7)
+[ ] OK to rename "Partial lighting" and "Full lighting" to "Partial balayage or highlights" and "Full balayage or highlights"? (8)
+[ ] Which training can the site name, and in what exact words? Instagram says "Vidal Sassoon trained". (5)
+[ ] FAQ answers: (4)
+    - Any languages besides English?
+    - How long do appointments take? Setmore shows partial 2 h, full 3 h, haircut 1 h.
+    - Is a patch test needed?
+    - Does she do color correction, curly cuts, extensions?
+[ ] Does she offer consultations? If so: how long, what price, and is it on Setmore? (17)
+[ ] 6-10 photos of her own work, with a caption for each and the client's consent. (6)
+[ ] Which Porto Google reviews can we use? She must confirm each reviewer was her client. (2)
+[ ] Does she want a Portuguese phone number as well as the US one? (27)
+
+
+SITE: HIGH PRIORITY
+
+[ ] Change the H1 to "English-speaking hair stylist in Porto for balayage, lived-in color and cuts". Keep "Hair that feels like you, only better." as a tagline. HeroSection.tsx (1)
+[ ] Put recent Porto reviews first, each linked to Google. ReviewsSection.tsx, ReviewsGrid.tsx (2)
+    - Read the legal comment at the top of ReviewsSection.tsx first.
+    - The order is shuffled, and every card and the intro panel say "previous salon". Both need changing.
+[ ] Add a visible FAQ, with its content in src/data/. (4) Waits on Renee for some answers. Ready now:
+    - English: yes. Balayage: from €185 partial, €200 full. Haircut: from €65, short from €50.
+    - Hours, payment and cancellation: reuse the existing data and wording so they can't disagree.
+[ ] Name her training in the About section. (5) Waits on Renee.
+[ ] Add the work photos, visible on mobile. Also give the existing hero photo alt text and show it on mobile. (6) New photos wait on Renee.
+
+
+SITE: MEDIUM PRIORITY
+
+[ ] New About opening: "Renee Klein is an independent, English-speaking American hair stylist and colorist in Porto, Portugal. She has 21 years of experience in New York City, Denver, Savannah and Charlotte, and works at APO Studio, Rua de Belos Ares 54." Keep the years calculated, not typed. AboutSection.tsx (9)
+[ ] Rename the "lighting" services in services.json, and on Setmore to match. (8) Waits on Renee.
+[ ] Portuguese version of the services, prices and policies, reviewed by a person. (11)
+[ ] Balayage page with prices, timing, upkeep and photos. Add it to sitemap.ts. (11)
+[ ] Remove data-reveal from the hero section so the headline shows at once. HeroSection.tsx (12)
+[ ] Load davines.png (397 KB) through AppImage, which is lazy by default. Give both Davines images alt text, width and height. ServicesSection.tsx (13, 23)
+[ ] Structured data in page.tsx: (15)
+    - Move the services and booking action from the Person to the HairSalon.
+    - Add a WebSite entry.
+    - "Every 6-8 weeks" for roots is only in the schema. Show it on the page too, or remove it.
+    - Check it with Google's Rich Results Test. Don't add review, rating or FAQ markup.
+[ ] Add "Some reviews are shortened; full text on Google." to the reviews section. (16)
+[ ] "Book a consultation" opens the general booking page. Link it to a real consultation service, or reword the button. AboutSection.tsx (17) Waits on Renee.
+
+
+SITE: LOW PRIORITY
+
+[ ] Fix the copy: (25)
+    - services.json: "lived in" -> "lived-in", "baby lights" -> "babylights", "low light" -> "lowlights", "preference....", "in one process. gloss"
+    - VisitSection.tsx: "Boa Vista" -> "Boavista"
+    - AboutSection.tsx: "Your new stylist" appears twice
+[ ] The booking note mentions only Saturday and Sunday. Add Tuesday and Wednesday. VisitSection.tsx (26)
+[ ] The map title says "hairbyrenee salon". Use the full name, "Hair by Renee Klein". VisitSection.tsx
+[ ] Give /imprint and /privacy their own social sharing tags. (22)
+[ ] Raise images.minimumCacheTTL from 60 seconds. next.config.ts (21)
+[ ] Turn off X-Powered-By with poweredByHeader: false. next.config.ts (24)
+[ ] Add llms.txt. Optional, little effect expected. (19)
+
+
+SERVER (nginx: change it on the server, and keep nginx.conf in the repo the same)
+
+[ ] Add HSTS: add_header Strict-Transport-Security "max-age=31536000" always; (14)
+    - The two static-file locations have their own add_header, so they don't inherit it. Repeat it there.
+[ ] /assets/ sends two Cache-Control values, max-age=0 and one year. Send one. (20)
+[ ] Tighten the Content-Security-Policy and add a Permissions-Policy. Test the map, statistics and fonts afterwards. (24)
+
+
+OUTSIDE THE SITE
+
+[ ] Setmore: correct the color price once confirmed, and change 20 years of experience to 21. (7)
+[ ] Ask every client for an honest Google review on Renee's own profile, not APO Studio's. No incentives. (3)
+[ ] Add the site to Bing Webmaster Tools and request a recrawl. Bing shows an old title. (10)
+[ ] Claim Bing Places and Apple Maps.
+[ ] Ask APO Studio to name Renee and link to her site. (18)
+[ ] Check the fees at Treatwell and Fresha, then decide whether to list there. (18)
+
+
+MEASURE
+
+[ ] Record a mobile baseline at https://pagespeed.web.dev before changing the hero and images.
+[ ] After the high-priority items are live, repeat the searches "english speaking hair stylist porto" and "balayage porto", signed out, and compare.
