@@ -47,10 +47,14 @@ SITE: MEDIUM PRIORITY
 [ ] Balayage page with prices, timing, upkeep and photos. Add it to sitemap.ts. (11)
 [ ] Remove data-reveal from the hero section so the headline shows at once. HeroSection.tsx (12)
 [ ] Load davines.png (397 KB) through AppImage, which is lazy by default. Give both Davines images alt text, width and height. ServicesSection.tsx (13, 23)
-[ ] Structured data in page.tsx: (15)
-    - Move the services and booking action from the Person to the HairSalon.
-    - Add a WebSite entry.
-    - "Every 6-8 weeks" for roots is only in the schema. Show it on the page too, or remove it.
+[ ] Structured data in page.tsx, following the audit's homepage-schema.json: (15)
+    - Don't paste that file in. Keep building from src/data/, so prices, hours and years of experience stay in one place.
+    - Add a WebSite entry (#website): name, url, inLanguage "en", publisher -> #visit.
+    - HairSalon: move the services here from the Person, as hasOfferCatalog. Each service gets provider -> #visit, and each price gets valueAddedTaxIncluded: true.
+    - HairSalon: move the booking action (ReserveAction) here from the Person.
+    - HairSalon: add description, currenciesAccepted "EUR", areaServed Porto, and founder -> #about.
+    - Person: add image (reneeAboutPortrait.jpg) and knowsLanguage "en". Point url at /#about. Remove telephone and the WhatsApp link.
+    - Remove "Recommended every 6-8 weeks" from the roots description in services.json. It is only in the schema, not on the page.
     - Check it with Google's Rich Results Test. Don't add review, rating or FAQ markup.
 [ ] Add "Some reviews are shortened; full text on Google." to the reviews section. (16)
 [ ] "Book a consultation" opens the general booking page. Link it to a real consultation service, or reword the button. AboutSection.tsx (17) Waits on Renee.
