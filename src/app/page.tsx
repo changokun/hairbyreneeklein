@@ -41,7 +41,9 @@ export default function HomePage() {
 				"jobTitle": "Hair Stylist & Colorist",
 				"description": `Independent hair stylist and colorist with ${getYearsBehindChair()} years of experience in New York City, Denver, Savannah, and Charlotte, now based in Porto, Portugal. Specializes in lived-in blondes, naturally dimensional brunettes, and precision haircuts that grow out beautifully.`,
 				"url": "https://hairbyreneeklein.com",
+				"image": "https://hairbyreneeklein.com/assets/images/reneeAboutPortrait.jpg",
 				"telephone": formatPhoneForJsonLd(siteContent.contact.phone),
+				"knowsLanguage": ["en"],
 				"knowsAbout": [
 					"Lived-in blonde color",
 					"Dimensional brunette color",
@@ -61,7 +63,8 @@ export default function HomePage() {
 					"priceSpecification": {
 						"@type": "PriceSpecification",
 						"minPrice": service.minPrice.toString(),
-						"priceCurrency": service.priceCurrency
+						"priceCurrency": service.priceCurrency,
+						"valueAddedTaxIncluded": siteContent.pricing.vatIncluded
 					}
 				})),
 				"worksFor": { "@id": "https://hairbyreneeklein.com/#visit" },
