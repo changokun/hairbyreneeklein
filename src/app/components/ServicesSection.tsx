@@ -261,7 +261,7 @@ export default function ServicesSection() {
 						{/* flex flex-col justify-between */}
 					{/* style={{ backgroundImage: "url('/assets/images/davines.png')"}} */}
 					
-					<img src="/assets/images/davines.png" style={{float: "right", maxHeight: "160px", margin: "0 0 20px 20px"}} />
+					<AppImage src="/assets/images/davines.png" alt="Davines hair care products" width={289} height={160} style={{float: "right", maxHeight: "160px", margin: "0 0 20px 20px"}} />
 				
 					{/* Header with icon and optional badge */}
 					<div className={`relative`}>

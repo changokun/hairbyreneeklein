@@ -87,6 +87,9 @@ temp/
 
 # Local development server configs
 *.config.js
+# The build needs these two
+!postcss.config.js
+!tailwind.config.js
 *.config.json
 
 # Node.js local modules
